@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreya's Dreamy Art | Gouache Illustrations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-pink: #ffd6e0;
+            --pastel-blue: #c7e9fb;
+            --pastel-purple: #e2d5f8;
+            --pastel-mint: #d4f1f4;
+            --pastel-lavender: #f0e6ff;
+            --soft-coral: #ffb3ba;
+            --dreamy-yellow: #fff4bd;
+            --text-dark: #4a4a6a;
+            --text-light: #7a7a9a;
+            --white: #ffffff;
+            --shadow-soft: 0 8px 32px rgba(0,0,0,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f5f0ff 0%, #e0f7fa 50%, #fff0f3 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Stars Animation */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Clouds */
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.6);
+            border-radius: 100px;
+            opacity: 0.8;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .cloud::before {
+            content: '';
+            position: absolute;
+            background: rgba(255,255,255,0.6);
+            border-radius: 100px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(20px) translateY(-10px); }
+            50% { transform: translateX(-10px) translateY(5px); }
+            75% { transform: translateX(15px) translateY(-5px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            border-bottom: 2px solid rgba(255,214,224,0.3);
+        }
+
+        .logo {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a::after {
+            content: '✨';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            transition: transform 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .nav-links a:hover::after {
+            transform: translateX(-50%) scale(1);
+        }
+
+        .nav-links a:hover {
+            color: #ff9a9e;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 50px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 8s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255,154,158,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,154,158,0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-dark);
+            border: 3px solid #e2d5f8;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .btn-secondary:hover {
+            background: #e2d5f8;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            border: 10px solid white;
+            transform: rotate(-3deg);
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 2rem;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 4rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .art-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s;
+            position: relative;
+            border: 5px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .art-card::before {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #a8edea, #fed6e3);
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .art-card:hover::before {
+            opacity: 1;
+        }
+
+        .art-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+        }
+
+        .art-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .art-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .art-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .art-info h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .art-info .price {
+            font-size: 1.5rem;
+            color: #ff9a9e;
+            font-weight: 700;
+        }
+
+        .art-info .medium {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Shop Section */
+        .shop {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, rgba(255,214,224,0.2) 0%, rgba(199,233,251,0.2) 100%);
+            position: relative;
+            z-index: 1;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover::after {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .product-card h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .product-card .price-tag {
+            font-size: 1.4rem;
+            color: #ff6b9d;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border: none;
+            border-radius: 25px;
+            color: var(--text-dark);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(168,237,234,0.4);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 8px solid white;
+        }
+
+        .about-text h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) rotate(10deg);
+            border-color: #ff9a9e;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #e2d5f8;
+            border-radius: 15px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff9a9e;
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff9a9e;
+        }
+
+        .copyright {
+            color: rgba(255,255,255,0.6);
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .hero-content,
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-radius: 6px;
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-text {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            color: #ff9a9e;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-text">✨ Loading Magic... ✨</div>
+    </div>
+
+    <!-- Floating Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Floating Clouds -->
+    <div class="cloud" style="width: 100px; height: 40px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="cloud" style="width: 80px; height: 35px; top: 20%; right: 15%; animation-delay: 2s;"></div>
+    <div class="cloud" style="width: 120px; height: 50px; top: 60%; left: 5%; animation-delay: 4s;"></div>
+    <div class="cloud" style="width: 90px; height: 40px; top: 80%; right: 10%; animation-delay: 6s;"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">🎨 Shreya's Art</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Welcome to My Dreamy World ✨</h1>
+                <p>Hand-painted gouache illustrations inspired by anime, fantasy, and the magic of everyday moments. Each piece is a window into a whimsical realm where colors dance and stories come alive.</p>
+                <div class="hero-buttons">
+                    <a href="#shop" class="btn btn-primary">🛍️ Shop Artwork</a>
+                    <a href="#gallery" class="btn btn-secondary">🎨 View Gallery</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=500&h=600&fit=crop" alt="Featured Artwork">
+                <span class="sparkle" style="top: -20px; right: 20px; animation-delay: 0s;">✨</span>
+                <span class="sparkle" style="bottom: 20px; left: -20px; animation-delay: 1s;">⭐</span>
+                <span class="sparkle" style="top: 50%; right: -30px; animation-delay: 0.5s;">✨</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-title">
+            <h2>My Illustrations 🌸</h2>
+            <p>Original gouache paintings and fan art, each created with love and lots of paint!</p>
+        </div>
+        <div class="art-grid">
+            <div class="art-card">
+                <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=400&h=500&fit=crop" alt="Anya Fan Art">
+                <div class="art-info">
+                    <h3>Anya's Wonder</h3>
+                    <p class="price">$120</p>
+                    <p class="medium">Gouache on Paper</p>
+                </div>
+            </div>
+            <div class="art-card">
+                <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=400&h=500&fit=crop" alt="Fantasy Character">
+                <div class="art-info">
+                    <h3>Crystal Mage</h3>
+                    <p class="price">$150</p>
+                    <p class="medium">Gouache & Watercolor</p>
+                </div>
+            </div>
+            <div class="art-card">
+                <img src="https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?w=400&h=500&fit=crop" alt="Nature Scene">
+                <div class="art-info">
+                    <h3>Enchanted Forest</h3>
+                    <p class="price">$180</p>
+                    <p class="medium">Gouache on Canvas</p>
+                </div>
+            </div>
+            <div class="art-card">
+                <img src="https://images.unsplash.com/photo-1549887534-1541e9326642?w=400&h=500&fit=crop" alt="Portrait">
+                <div class="art-info">
+                    <h3>Dreamy Portrait</h3>
+                    <p class="price">$200</p>
+                    <p class="medium">Gouache & Colored Pencil</p>
+                </div>
+            </div>
+            <div class="art-card">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&h=500&fit=crop" alt="Chibi Art">
+                <div class="art-info">
+                    <h3>Starlight Chibi</h3>
+                    <p class="price">$90</p>
+                    <p class="medium">Gouache on Paper</p>
+                </div>
+            </div>
+            <div class="art-card">
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=400&h=500&fit=crop" alt="Abstract">
+                <div class="art-info">
+                    <h3>Cosmic Dreams</h3>
+                    <p class="price">$160</p>
+                    <p class="medium">Mixed Media</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section class="shop" id="shop">
+        <div class="section-title">
+            <h2>Art Shop 🛒</h2>
+            <p>Originals, prints, and commissions available!</p>
+        </div>
+        <div class="shop-grid">
+            <div class="product-card">
+                <div class="product-image">🎨</div>
+                <h3>Original Paintings</h3>
+                <p class="price-tag">From $90</p>
+                <p>One-of-a-kind gouache illustrations on high-quality paper</p>
+                <button class="buy-btn">View Collection →</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🖼️</div>
+                <h3>Art Prints</h3>
+                <p class="price-tag">From $25</p>
+                <p>Archival quality prints of your favorite pieces</p>
+                <button class="buy-btn">Shop Prints →</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">✏️</div>
+                <h3>Custom Commissions</h3>
+                <p class="price-tag">From $150</p>
+                <p>Your vision brought to life in my dreamy style</p>
+                <button class="buy-btn">Request Quote →</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">📱</div>
+                <h3>Digital Downloads</h3>
+                <p class="price-tag">From $5</p>
+                <p>Wallpapers, stickers, and printable art</p>
+                <button class="buy-btn">Download →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500&h=600&fit=crop" alt="Artist at work">
+            </div>
+            <div class="about-text">
+                <h2>Hi, I'm Shreya! 🌙</h2>
+                <p>I'm a self-taught gouache artist obsessed with anime, fantasy worlds, and all things cute! My art journey started with crayons on walls (sorry, mom!) and evolved into a passion for creating dreamy illustrations that make people smile.</p>
+                <p>I specialize in anime-inspired fan art and original character designs, using the magical opacity of gouache to create vibrant, layered paintings that pop with personality.</p>
+                <p>When I'm not painting, you can find me binge-watching anime, collecting art supplies I'll probably never use, or daydreaming about my next illustration.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/gouache_illustration" target="_blank" title="Instagram">📷</a>
+                    <a href="#" title="Pinterest">📌</a>
+                    <a href="#" title="Email">✉️</a>
+                    <a href="#" title="TikTok">🎵</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Let's Create Magic Together 💌</h2>
+            <p>Interested in a commission or just want to say hi?</p>
+        </div>
+        <form class="contact-form">
+            <div class="form-group">
+                <label for="name">Your Name ✨</label>
+                <input type="text" id="name" placeholder="e.g., Anime Lover 123" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address 📧</label>
+                <input type="email" id="email" placeholder="hello@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="type">Project Type 🎨</label>
+                <input type="text" id="type" placeholder="Original, Fan Art, Portrait, etc.">
+            </div>
+            <div class="form-group">
+                <label for="message">Your Message 💭</label>
+                <textarea id="message" placeholder="Tell me about your dream artwork..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                Send Message 🚀
+            </button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Shreya's Dreamy Art</div>
+            <p>Hand-painted with love, caffeine, and a little bit of magic ✨</p>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="copyright">
+                © 2024 Shreya's Art. All rights reserved. Made with 💜 and lots of paint.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Remove loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Generate floating stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 4 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add parallax effect to clouds
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const clouds = document.querySelectorAll('.cloud');
+            clouds.forEach((cloud, index) => {
+                const speed = 0.5 + (index * 0.1);
+                cloud.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('✨ Message sent! I\'ll get back to you soon with pixie dust and paint swatches! ✨');
+        });
+
+        // Buy buttons
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('🛍️ Coming soon! DM me on Instagram @gouache_illustration to purchase!');
+            });
+        });
+    </script>
+</body>
+</html>
